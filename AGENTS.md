@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The deck is one route (`src/routes/index.tsx`) with the current slide in `?slide=N`; slide copy lives in `src/components/deck/content.ts` and layouts in `slides.tsx`. Why: content stays literal and testable, apart from layout.
+- Deck sizing scales from `--u` (1% of a 16:9 stage) and an overridden `--spacing` on `.deck` under the `desk:` variant; phones use rem sizes and scroll. Why: projector-proportional type without a transform that would break the stacked mobile layout.
+- Slide text, numbers and tables are HTML over the photo, never baked into images; colors come from the tokens in `src/styles.css`. Why: content must stay editable and legible.
