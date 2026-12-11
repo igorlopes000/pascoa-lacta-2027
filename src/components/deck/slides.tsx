@@ -281,19 +281,19 @@ function Investment() {
         {investment.map((tier) => (
           <li key={tier.name} className={`${surface} flex flex-col p-4 desk:p-3`}>
             <p className="t-kicker text-creme/80">{tier.name}</p>
-            <p className="t-body mt-2 font-semibold text-creme/90">{tier.window}</p>
-            <p className="t-val mt-3 text-dourado">{tier.value}</p>
-            <dl className="t-body mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5">
+            <p className="t-table mt-2 font-semibold text-balance text-creme/85">{tier.window}</p>
+            <p className="t-val mt-2 text-dourado">{tier.value}</p>
+            <dl className="t-table mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5">
               <dt className="text-creme/70">GMV</dt>
-              <dd className="text-right font-semibold text-creme">{tier.gmv}</dd>
+              <dd className="text-right font-display font-extrabold text-creme">{tier.gmv}</dd>
               <dt className="text-creme/70">Share valor</dt>
-              <dd className="text-right font-semibold text-creme">{tier.share}</dd>
+              <dd className="text-right font-display font-extrabold text-creme">{tier.share}</dd>
             </dl>
-            <p className="t-body mt-3 text-creme/75">{tier.detail}</p>
+            <p className="t-table mt-3 text-creme/70">{tier.detail}</p>
           </li>
         ))}
       </ul>
-      <p className="t-body mt-4 text-creme/70 desk:max-w-[78%]">
+      <p className="t-chrome mt-4 text-creme/65 desk:max-w-[78%]">
         Valores fechados por pacote. Lojas Emblemáticas + Sampling incluídos apenas no Pacote
         Completo, na janela de {FULL_WINDOW_LONG}.
       </p>

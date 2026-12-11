@@ -125,8 +125,6 @@ export function Deck({ index, onChange }: { index: number; onChange: (index: num
             }`}
           />
         ))}
-        <div className="deck-overlay absolute inset-0" data-side={slide.side} aria-hidden="true" />
-
         <div key={slide.id} className="absolute inset-0 overflow-x-hidden overflow-y-auto">
           <div className="deck-in flex min-h-full flex-col px-5 py-8 desk:absolute desk:top-1/2 desk:left-1/2 desk:h-[min(100vh,56.25vw)] desk:min-h-0 desk:w-[min(100vw,177.78vh)] desk:-translate-x-1/2 desk:-translate-y-1/2 desk:px-[calc(var(--u)*6.5)] desk:pt-[calc(var(--u)*4)] desk:pb-[calc(var(--u)*6)]">
             <Content />

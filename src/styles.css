@@ -174,7 +174,6 @@
   --creme: oklch(0.977 0.020 77.3); /* #FFF6E9 */
   --cacau: oklch(0.195 0.032 337.2); /* #1E0F1A */
   --ambar: oklch(0.863 0.149 84.7); /* #FFC94D */
-  --overlay-image: oklch(0.237 0.085 317.4); /* roxo + cacau, image side of the overlay */
 
   --background: var(--cacau);
   --foreground: var(--creme);
@@ -254,21 +253,7 @@ body {
 .t-kicker { font-size: var(--fs-kicker); line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
 .t-chrome { font-size: var(--fs-chrome); line-height: 1.2; font-variant-numeric: tabular-nums; }
 
-/* One overlay layer: ~82% cocoa behind text, ~72% violet-cocoa over the photo. */
-.deck-overlay {
-  --ov-text: color-mix(in oklab, var(--cacau) 82%, transparent);
-  --ov-image: color-mix(in oklab, var(--overlay-image) 72%, transparent);
-  background: linear-gradient(180deg, var(--ov-image) 0%, var(--ov-text) 45%, var(--ov-text) 100%);
-}
-
-@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-  .deck-overlay[data-side="left"] {
-    background: linear-gradient(90deg, var(--ov-text) 0%, var(--ov-text) 48%, var(--ov-image) 82%, var(--ov-image) 100%);
-  }
-  .deck-overlay[data-side="center"] {
-    background: radial-gradient(ellipse 70% 75% at center, var(--ov-text) 0%, var(--ov-text) 50%, var(--ov-image) 100%);
-  }
-}
+/* Fotos diretas, sem overlay global: legibilidade via sombra de texto em .deck-in. */
 
 .deck-focus:focus-visible {
   outline: 2px solid var(--ambar);
@@ -279,7 +264,7 @@ body {
   from { opacity: 0; transform: translateY(0.5rem); }
   to { opacity: 1; transform: none; }
 }
-.deck-in { animation: deck-in 320ms ease-out both; }
+.deck-in { animation: deck-in 320ms ease-out both; text-shadow: 0 1px 14px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.85); }
 @media (prefers-reduced-motion: reduce) {
   .deck-in { animation: none; }
   .deck-photo { transition: none !important; }
