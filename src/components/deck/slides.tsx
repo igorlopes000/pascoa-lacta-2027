@@ -9,18 +9,21 @@ import img06 from "@/assets/lacta_pascoa_2027_slide_06.jpg.asset.json";
 import img07 from "@/assets/lacta_pascoa_2027_slide_07.jpg.asset.json";
 import img08 from "@/assets/lacta_pascoa_2027_slide_08.jpg.asset.json";
 import img09 from "@/assets/lacta_pascoa_2027_slide_09.jpg.asset.json";
-import img10 from "@/assets/lacta_pascoa_2027_slide_10.jpg.asset.json";
 import img11 from "@/assets/lacta_pascoa_2027_slide_11.jpg.asset.json";
 
 import {
+  FULL_WINDOW_LONG,
   NO_SHARE,
   PARTNERSHIP,
+  PASCOA_WINDOW_LONG,
+  PASCOA_WINDOW_SHORT,
+  PRE_WINDOW_LONG,
+  PRE_WINDOW_SHORT,
   investment,
   journey,
   lojasHighlights,
   pascoaRows,
   prePascoaRows,
-  results,
   samplingHighlights,
   type Highlight,
   type MediaRow,
@@ -118,18 +121,18 @@ function Timeline() {
     <div className="flex flex-1 flex-col">
       <Header title="Uma Páscoa que começa antes" sub="Da descoberta à semana da celebração." />
       <div className="flex flex-1 flex-col justify-center">
-        {/* Columns are proportional to duration: 21 days and 7 days. */}
-        <ol className="mt-8 grid gap-4 desk:mt-0 desk:grid-cols-[3fr_1fr] desk:gap-3">
+        {/* Columns are proportional to duration: 14 days and 21 days. */}
+        <ol className="mt-8 grid gap-4 desk:mt-0 desk:grid-cols-[2fr_3fr] desk:gap-3">
           <Phase
             name="Pré-Páscoa"
-            date="01 a 21/03/2027"
-            message="Presença ao longo de três semanas"
+            date={PRE_WINDOW_SHORT}
+            message="Construção ao longo de duas semanas"
           />
           <Phase
             strong
             name="Páscoa"
-            date="22 a 28/03/2027"
-            message="Mídia intensificada na semana da celebração"
+            date={PASCOA_WINDOW_SHORT}
+            message="Mídia intensificada ao longo de três semanas"
           />
         </ol>
       </div>
@@ -158,7 +161,6 @@ function Thesis() {
     </div>
   );
 }
-
 function Share({ value }: { value: string }) {
   return value === NO_SHARE ? (
     <span className="text-creme/70">{NO_SHARE}</span>
@@ -171,8 +173,6 @@ function MediaModule({ title, period, rows }: { title: string; period: string; r
   return (
     <div className="flex flex-1 flex-col justify-center">
       <Header title={title} sub={period} subGold />
-
-      {/* Desktop / projector: table */}
       <div className={`${surface} mt-6 hidden w-[70%] overflow-hidden desk:block`}>
         <table className="t-table w-full border-collapse text-left">
           <thead>
@@ -203,8 +203,6 @@ function MediaModule({ title, period, rows }: { title: string; period: string; r
           </tbody>
         </table>
       </div>
-
-      {/* Phones: one card per row */}
       <ul className="mt-6 grid gap-3 desk:hidden">
         {rows.map((row) => (
           <li key={row.tool} className={`${surface} p-4`}>
@@ -244,11 +242,13 @@ function Module({
   eyebrow,
   title,
   text,
+  window,
   items,
 }: {
   eyebrow: string;
   title: string;
   text: string;
+  window: string;
   items: Highlight[];
 }) {
   return (
@@ -256,6 +256,7 @@ function Module({
       <div className="desk:max-w-[52%]">
         <Header eyebrow={eyebrow} title={title} />
         <p className="t-body mt-5 text-creme/90">{text}</p>
+        <p className="t-body mt-2 font-semibold text-dourado">{window}</p>
       </div>
       <Highlights items={items} />
     </div>
@@ -275,41 +276,27 @@ function Transition() {
 function Investment() {
   return (
     <div className="flex flex-1 flex-col justify-center">
-      <Header title="Investimento" sub="Uma proposta em quatro módulos." />
-      <ul className={`${surface} mt-6 divide-y divide-creme/15 desk:mt-8 desk:w-[70%]`}>
-        {investment.map((row) => (
-          <li
-            key={row.name}
-            className="flex flex-col gap-1 px-4 py-3 desk:flex-row desk:items-center desk:justify-between desk:gap-4"
-          >
-            <p className="t-body flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold text-creme">
-              {row.name}
-              {row.mandatory ? (
-                <span className="t-chrome rounded-full border border-dourado px-3 py-1 font-semibold tracking-wider text-dourado uppercase">
-                  obrigatório
-                </span>
-              ) : null}
-            </p>
-            <p className="t-val text-dourado desk:text-right">{row.value}</p>
+      <Header title="Investimento" sub="Três pacotes fechados. Escolha um." />
+      <ul className="mt-6 grid gap-3 desk:mt-8 desk:w-[78%] desk:grid-cols-3">
+        {investment.map((tier) => (
+          <li key={tier.name} className={`${surface} flex flex-col p-4 desk:p-3`}>
+            <p className="t-kicker text-creme/80">{tier.name}</p>
+            <p className="t-body mt-2 font-semibold text-creme/90">{tier.window}</p>
+            <p className="t-val mt-3 text-dourado">{tier.value}</p>
+            <dl className="t-body mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5">
+              <dt className="text-creme/70">GMV</dt>
+              <dd className="text-right font-semibold text-creme">{tier.gmv}</dd>
+              <dt className="text-creme/70">Share valor</dt>
+              <dd className="text-right font-semibold text-creme">{tier.share}</dd>
+            </dl>
+            <p className="t-body mt-3 text-creme/75">{tier.detail}</p>
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-function Results() {
-  return (
-    <div className="flex flex-1 flex-col justify-center">
-      <Header title="Expectativa de resultados Mondelez" />
-      <ul className="mt-8 grid grid-cols-2 gap-3 desk:mt-12 desk:grid-cols-4">
-        {results.map((item) => (
-          <li key={item.label} className={`${surface} p-4 desk:p-3`}>
-            <p className="t-val text-dourado">{item.value}</p>
-            <p className="t-body mt-2 text-creme/90">{item.label}</p>
-          </li>
-        ))}
-      </ul>
+      <p className="t-body mt-4 text-creme/70 desk:max-w-[78%]">
+        Valores fechados por pacote. Lojas Emblemáticas + Sampling incluídos apenas no Pacote
+        Completo, na janela de {FULL_WINDOW_LONG}.
+      </p>
     </div>
   );
 }
@@ -336,7 +323,9 @@ export const slides: SlideDef[] = [
     label: "Módulo Páscoa",
     image: img04.url,
     side: "left",
-    Content: () => <MediaModule title="Páscoa" period="22 a 28 de março de 2027" rows={pascoaRows} />,
+    Content: () => (
+      <MediaModule title="Páscoa" period={`${PASCOA_WINDOW_LONG} · 3 semanas`} rows={pascoaRows} />
+    ),
   },
   {
     id: "pre-pascoa",
@@ -344,7 +333,7 @@ export const slides: SlideDef[] = [
     image: img05.url,
     side: "left",
     Content: () => (
-      <MediaModule title="Pré-Páscoa" period="01 a 21 de março de 2027" rows={prePascoaRows} />
+      <MediaModule title="Pré-Páscoa" period={`${PRE_WINDOW_LONG} · 2 semanas`} rows={prePascoaRows} />
     ),
   },
   {
@@ -357,6 +346,7 @@ export const slides: SlideDef[] = [
         eyebrow="Lojas Emblemáticas"
         title="A Invasão Física"
         text="5 lojas emblemáticas transformadas em território oficial da Páscoa da Lacta."
+        window={`${FULL_WINDOW_LONG} · 5 semanas`}
         items={lojasHighlights}
       />
     ),
@@ -371,18 +361,12 @@ export const slides: SlideDef[] = [
         eyebrow="Sampling"
         title="Amplificação Humana"
         text="O ciclo se fecha com presença humana: sampling e promoter no ponto de experiência."
+        window={`${FULL_WINDOW_LONG} · 5 semanas`}
         items={samplingHighlights}
       />
     ),
   },
   { id: "transicao", label: "Transição", image: img08.url, side: "center", Content: Transition },
   { id: "investimento", label: "Investimento", image: img09.url, side: "left", Content: Investment },
-  {
-    id: "resultados",
-    label: "Expectativa de resultados Mondelez",
-    image: img10.url,
-    side: "center",
-    Content: Results,
-  },
   { id: "fechamento", label: "Fechamento", image: img11.url, side: "left", Content: Closing },
 ];

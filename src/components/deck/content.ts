@@ -41,20 +41,49 @@ export const samplingHighlights: Highlight[] = [
   { value: "Sampling", label: "+ promoter", text: true },
 ];
 
-export type InvestmentRow = { name: string; value: string; mandatory: boolean };
+// Janelas fechadas: Páscoa 08–28/03/2027 (3 semanas), Pré 22/02–07/03/2027 (2 semanas).
+export const PRE_WINDOW_SHORT = "22/02 a 07/03/2027";
+export const PASCOA_WINDOW_SHORT = "08 a 28/03/2027";
+export const FULL_WINDOW_SHORT = "22/02 a 28/03/2027";
 
-export const investment: InvestmentRow[] = [
-  { name: "Páscoa", value: "R$ 200.000,00", mandatory: true },
-  { name: "Pré-Páscoa", value: "R$ 100.000,00", mandatory: false },
-  { name: "Lojas Emblemáticas", value: "R$ 70.000,00", mandatory: false },
-  { name: "Sampling", value: "R$ 30.000,00 + samplings", mandatory: false },
-];
+export const PRE_WINDOW_LONG = "22 de fevereiro a 07 de março de 2027";
+export const PASCOA_WINDOW_LONG = "08 a 28 de março de 2027";
+export const FULL_WINDOW_LONG = "22 de fevereiro a 28 de março de 2027";
 
-export const results: Highlight[] = [
-  { value: "R$ 2,6 milhões", label: "GMV" },
-  { value: "300.000", label: "Transações" },
-  { value: "150.000", label: "Clientes distintos" },
-  { value: "31%", label: "Market share em valor" },
+export type InvestmentTier = {
+  name: string;
+  window: string;
+  value: string;
+  gmv: string;
+  share: string;
+  detail: string;
+};
+
+export const investment: InvestmentTier[] = [
+  {
+    name: "Páscoa",
+    window: "08 a 28/03/2027 · 3 semanas",
+    value: "R$ 200.000,00",
+    gmv: "R$ 2 MM",
+    share: "33%",
+    detail: "Mídia intensificada na janela da Páscoa.",
+  },
+  {
+    name: "Páscoa + Pré-Páscoa",
+    window: "22/02 a 28/03/2027 · 5 semanas",
+    value: "R$ 300.000,00",
+    gmv: "R$ 2,3 MM",
+    share: "35%",
+    detail: "Construção em 2 semanas + dominação em 3 semanas.",
+  },
+  {
+    name: "Pacote Completo",
+    window: "22/02 a 28/03/2027 · 5 semanas + campo",
+    value: "R$ 500.000,00",
+    gmv: "R$ 2,7 MM",
+    share: "40%",
+    detail: "Mídia 5 semanas + Lojas Emblemáticas + Sampling.",
+  },
 ];
 
 export const journey = [
