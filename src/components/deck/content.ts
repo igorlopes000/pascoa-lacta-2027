@@ -42,9 +42,9 @@ export const samplingHighlights: Highlight[] = [
 ];
 
 // Janelas fechadas: Páscoa 08–28/03/2027 (3 semanas), Pré 22/02–07/03/2027 (2 semanas).
-export const PRE_WINDOW_SHORT = "22/02 a 07/03/2027";
-export const PASCOA_WINDOW_SHORT = "08 a 28/03/2027";
-export const FULL_WINDOW_SHORT = "22/02 a 28/03/2027";
+export const PRE_WINDOW_SHORT = "22/02 a 07/03";
+export const PASCOA_WINDOW_SHORT = "08 a 28/03";
+export const FULL_WINDOW_SHORT = "22/02 a 28/03";
 
 export const PRE_WINDOW_LONG = "22 de fevereiro a 07 de março de 2027";
 export const PASCOA_WINDOW_LONG = "08 a 28 de março de 2027";
@@ -66,23 +66,23 @@ export const investment: InvestmentTier[] = [
     value: "R$ 200.000,00",
     gmv: "R$ 2 MM",
     share: "33%",
-    detail: "Mídia intensificada na janela da Páscoa.",
+    detail: "Domínio da Mídia na Páscoa",
   },
   {
     name: "Páscoa + Pré-Páscoa",
-    window: "22/02 a 28/03/2027 · 5 semanas",
+    window: "22/02 a 28/03 · 5 semanas",
     value: "R$ 300.000,00",
     gmv: "R$ 2,3 MM",
     share: "35%",
-    detail: "Construção em 2 semanas + dominação em 3 semanas.",
+    detail: "Maior duração da presença",
   },
   {
     name: "Pacote Completo",
-    window: "22/02 a 28/03/2027 · 5 semanas + campo",
+    window: "22/02 a 28/03 · 5 semanas + campo",
     value: "R$ 500.000,00",
     gmv: "R$ 2,7 MM",
     share: "40%",
-    detail: "Mídia 5 semanas + Lojas Emblemáticas + Sampling.",
+    detail: "Ativações Offline",
   },
 ];
 

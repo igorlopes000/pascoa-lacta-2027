@@ -281,7 +281,7 @@ function Investment() {
         {investment.map((tier) => (
           <li key={tier.name} className={`${surface} flex flex-col p-4 desk:p-3`}>
             <p className="t-kicker text-creme/80">{tier.name}</p>
-            <p className="t-table mt-2 font-semibold text-balance text-creme/85">{tier.window}</p>
+            <p className="t-chrome mt-2 whitespace-nowrap text-creme/85">{tier.window}</p>
             <p className="t-val mt-2 text-dourado">{tier.value}</p>
             <dl className="t-table mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5">
               <dt className="text-creme/70">GMV</dt>
@@ -289,13 +289,16 @@ function Investment() {
               <dt className="text-creme/70">Share valor</dt>
               <dd className="text-right font-display font-extrabold text-creme">{tier.share}</dd>
             </dl>
-            <p className="t-table mt-3 text-creme/70">{tier.detail}</p>
+            <p className="t-table mt-3 font-bold whitespace-nowrap text-creme">{tier.detail}</p>
           </li>
         ))}
       </ul>
       <p className="t-chrome mt-4 text-creme/65 desk:max-w-[78%]">
         Valores fechados por pacote. Lojas Emblemáticas + Sampling incluídos apenas no Pacote
         Completo, na janela de {FULL_WINDOW_LONG}.
+      </p>
+      <p className="t-chrome mt-1 text-creme/65 desk:max-w-[78%]">
+        Não contempla verba promocional.
       </p>
     </div>
   );
